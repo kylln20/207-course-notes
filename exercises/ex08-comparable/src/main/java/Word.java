@@ -36,10 +36,6 @@ public class Word implements Comparable<Word> {
    */
   @Override
   public int compareTo(Word other) {
-    int l1 = text.length();
-    int l2 = other.getText().length();
-    if (l1 < l2) return -1;
-    if (l1 == l2) return 0;
-    return 1;
+      return text.length() - other.getText().length();
   }
 }
