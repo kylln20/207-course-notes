@@ -20,26 +20,52 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
+class Catalogue {
+  - items : ArrayList<Item>
+  + addItem(item: Item) : void
+}
+
 abstract class Item {
   - title : String
   - catalogueNumber : String
   + getTitle() : String
   + getCatalogueNumber() : String
+  + getLoanPeriod() : int
 }
 
-' TODO: add boxes for Book and DVD. What differs between them — a whole class,
-'       or just the value of a loan-period field?
+interface Borrowable {
+  + borrow() : boolean
+}
 
-' TODO: reference-only items cannot be borrowed at all. Decide how to say that
-'       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
-'       only some items realize?
+class Book {
+  - loanPeriod : int
+  - holds : ArrayList<int>
+  + borrow() : boolean
+}
 
-' TODO: add Member and Librarian. What do they have in common? Add the common
-'       supertype if you think one is warranted.
+class DVD {
+  - loanPeriod : int
+  - holds : ArrayList<int>
+  + borrow() : boolean
+}
 
-' TODO: add whatever represents a hold, and connect it to the classes that need
-'       to know about it.
+class Member {
+  - memberNumber : int
+  - lateFees : double
+  - borrowed : ArrayList<Item>
+  + setLateFees() : void
+}
 
-' TODO: add the arrows between all of your types.
+class Librarian {
+  - catalogue : Catalogue
+  + waiveLateFee(member : Member) : void
+  + addItem(item: Item) : void
+}
+
+
+Item    <|-- Book
+Item    <|-- DVD
+Borrowable <|.. Book
+Borrowable <|.. DVD
 
 @enduml
